@@ -1,179 +1,34 @@
-# 🔥 Multi-Agent RAG System using LangGraph
+## MultiAgentic RAG
 
-A **Multi-Agent Retrieval-Augmented Generation (RAG)** system built using **LangGraph + LangChain**, designed to answer questions from large documents using **hybrid retrieval, multi-query generation, and structured agent workflows**.
+This repository showcases the implementation of a **Multi-Agent Research RAG (Retriever-Augmented Generation) Tool** built with **LangGraph**. This project leverages the capabilities of agent-based frameworks to handle complex queries by breaking them down into manageable steps, dynamically utilizing tools, and ensuring response accuracy through error correction and hallucination checks.
 
----
+## Getting Started
 
-## 🚀 Features
+To get started with this project, follow these steps:
 
-* 🧠 **Multi-Agent Architecture (LangGraph)**
-* 🔍 **Hybrid Retrieval System**
-
-  * BM25 (keyword-based)
-  * Vector similarity search
-  * MMR (Maximal Marginal Relevance)
-* 🔁 **Multi-Query Generation using LLM**
-* 📄 **Document Chunking (Header-based splitting)**
-* ⚡ **Fast Retrieval with ChromaDB**
-* 🧩 **Context-Grounded Responses (No Hallucination)**
-* 🔄 **Document Deduplication using UUID**
-* 🏗️ **Modular and Scalable Design**
-
----
-
-## 🧠 System Architecture
-
-```
-User Query
-    ↓
-Main Agent (LangGraph)
-    ↓
-Researcher Subgraph
-    ↓
-Multi-Query Generation (LLM)
-    ↓
-Hybrid Retrieval (BM25 + Vector + MMR)
-    ↓
-Context Filtering
-    ↓
-LLM (GPT-4o-mini)
-    ↓
-Final Answer
-```
-
----
-
-## 📂 Project Structure
-
-```
-MultiAgentic-RAG/
-│
-├── app.py
-├── config.yaml
-├── requirements.txt
-├── README.md
-│
-├── main_graph/
-│   ├── graph_builder.py
-│   └── graph_states.py
-│
-├── subgraph/
-│   ├── graph_builder.py
-│   └── graph_states.py
-│
-├── retriever/
-│   └── retriever.py
-│
-├── utils/
-│   ├── utils.py
-│   └── prompt.py
-│
-├── vector_db/
-└── data/
-```
-
----
-
-## ⚙️ Installation
+First, clone the repository to your local machine:
 
 ```bash
-git clone https://github.com/your-username/Multi-Agent-RAG-LangGraph.git
-cd Multi-Agent-RAG-LangGraph
+git clone https://github.com/nicoladisabato/MultiAgenticRAG.git
+cd MultiAgenticRAG
+```
 
+```bash
 pip install -r requirements.txt
 ```
 
----
+Then open the config.yml file located in the root directory of the project. Set the value of load_documents to **true** to ensure the necessary documents are loaded into the vector database:
 
-## 📥 Step 1: Build Vector Database
-
-```bash
-python -m retriever.retriever
-```
-
-This will:
-
-* Convert PDF → Markdown
-* Split into chunks
-* Generate embeddings
-* Store in ChromaDB
-
----
-
-## ▶️ Step 2: Run the Application
+Then run:
 
 ```bash
-python app.py
+python3 -m retriever.retriever
 ```
 
----
+Once the PDF has been processed and indexed, you can start the application by running the following command:
 
-## 💡 Example Query
-
-```
-What is Google’s sustainability strategy?
+```bash
+python3 app.py
 ```
 
----
-
-## ⚙️ Configuration
-
-Modify `config.yaml`:
-
-* Model selection (GPT-4o / GPT-4o-mini)
-* Retrieval parameters (`top_k`, weights)
-* Vector DB settings
-
----
-
-## 🛠️ Tech Stack
-
-* **LangGraph**
-* **LangChain**
-* **OpenAI GPT-4o-mini**
-* **ChromaDB**
-* **Cohere Reranker**
-* **BM25 Retriever**
-* **Python (Async)**
-
----
-
-## 🔥 Key Highlights
-
-* Uses **Ensemble Retrieval** → improves accuracy
-* Multi-query approach → better coverage
-* Strict grounding → reduces hallucination
-* Modular design → easy to extend
-
----
-
-## 🚧 Future Improvements
-
-* Add **Router Agent (query classification)**
-* Add **Evaluator Agent (answer verification)**
-* Add **Hallucination Detection**
-* Convert to **FastAPI + Web UI**
-* Add **Streaming Responses**
-
----
-
-## 🤝 Contributing
-
-Pull requests are welcome. For major changes, please open an issue first.
-
----
-
-## 📜 License
-
-This project is open-source and available under the MIT License.
-
----
-
-## 👨‍💻 Author
-
-**Pushpendra Jaiswal**
-
-* AI/ML Engineer | Computer Vision | NLP
-* Focus: Multi-Agent Systems, RAG, LLM Applications
-
----
+Now ask your question based on the document: https://sustainability.google/reports/google-2024-environmental-report/
